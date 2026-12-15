@@ -1,0 +1,147 @@
+{
+  "layer": "processing",
+  "generated_at": "2026-12-15T07:19:28.562469+00:00",
+  "spark_version": "3.5.3",
+  "batch": {
+    "raw_records": 2964624,
+    "valid_records": 2690998,
+    "rejected_records": 273626,
+    "pass_rate_pct": 90.77,
+    "featured_records": 2687107,
+    "rule_failures": {
+      "R1_positive_distance": 60371,
+      "R2_nonneg_fare": 37448,
+      "R3_total_gte_fare": 35339,
+      "R4_min_duration": 27621,
+      "R5_max_duration": 1878,
+      "R6_valid_passengers": 171627,
+      "R7_valid_zones": 31527,
+      "R8_no_zero_fare_trip": 474
+    }
+  },
+  "models": {
+    "kmeans": {
+      "k": 8,
+      "threshold": 2.225906561881121,
+      "flagged": 80661,
+      "path": "/content/models/kmeans_pipeline",
+      "train_seconds": 102.02,
+      "trained_on_records": 2687107
+    },
+    "isolation_forest": {
+      "n_estimators": 200,
+      "contamination": 0.03,
+      "sample_size": 500855,
+      "flagged": 15026,
+      "path": "/content/models/isolation_forest.joblib",
+      "train_seconds": 7.91
+    }
+  },
+  "anomalies": {
+    "scored_records": 500855,
+    "flagged": 21344,
+    "high_confidence": 8607,
+    "low_confidence": 12737,
+    "by_type": {
+      "A_fare_manipulation": 3528,
+      "B_speed_anomaly": 842,
+      "C_tip_anomaly": 469,
+      "D_meter_anomaly": 456,
+      "E_unclassified": 17023
+    },
+    "multi_type": 1052
+  },
+  "streaming": {
+    "ran": true,
+    "micro_batches": 8,
+    "records_processed": 235978,
+    "mean_throughput_rec_per_sec": 2698.0
+  },
+  "performance": {
+    "single_pass_validation_sec": 32.97,
+    "naive_multipass_sec": 1.82,
+    "speedup": 0.06,
+    "stage_timings": [
+      {
+        "stage": "Count raw records",
+        "seconds": 2.86
+      },
+      {
+        "stage": "Validate + aggregate (1 pass)",
+        "seconds": 1.17
+      },
+      {
+        "stage": "Engineer features + count",
+        "seconds": 0.24
+      },
+      {
+        "stage": "Zone baseline aggregation",
+        "seconds": 0.27
+      },
+      {
+        "stage": "K-Means transform + count",
+        "seconds": 0.23
+      },
+      {
+        "stage": "Classification + count",
+        "seconds": 0.34
+      },
+      {
+        "stage": "Zone risk ranking",
+        "seconds": 0.28
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "name": "silver_trips",
+      "path": "/content/layer2_output/silver_trips",
+      "rows": 2687107,
+      "bytes": 128778530
+    },
+    {
+      "name": "gold_scored_trips",
+      "path": "/content/layer2_output/gold_scored_trips",
+      "rows": 500855,
+      "bytes": 32338406
+    },
+    {
+      "name": "gold_zone_risk",
+      "path": "/content/layer2_output/gold_zone_risk",
+      "rows": 76,
+      "bytes": 10277
+    },
+    {
+      "name": "gold_zone_baseline",
+      "path": "/content/layer2_output/gold_zone_baseline",
+      "rows": 165,
+      "bytes": 21632
+    },
+    {
+      "name": "ref_validation_rules",
+      "path": "/content/layer2_output/ref_validation_rules",
+      "rows": 8,
+      "bytes": 3183
+    },
+    {
+      "name": "ref_ratecode_summary",
+      "path": "/content/layer2_output/ref_ratecode_summary",
+      "rows": 7,
+      "bytes": 4488
+    },
+    {
+      "name": "gold_hourly_rates",
+      "path": "/content/layer2_output/gold_hourly_rates",
+      "rows": 24,
+      "bytes": 3121
+    }
+  ],
+  "feature_cols": [
+    "fare_per_mile",
+    "fare_per_minute",
+    "tip_percentage",
+    "speed_mph",
+    "cost_per_minute"
+  ],
+  "zone_lookup_file": "/content/data/taxi_zone_lookup.csv"
+}

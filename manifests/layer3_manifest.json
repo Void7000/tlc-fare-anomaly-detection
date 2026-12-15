@@ -1,0 +1,155 @@
+{
+  "layer": "storage",
+  "generated_at": "2026-12-15T07:34:32.237989+00:00",
+  "architecture": "medallion (bronze/silver/gold) + relational serving layer",
+  "lake_root": "/content/lakehouse",
+  "lake_tables": {
+    "bronze_trips": {
+      "path": "/content/lakehouse/bronze/trips_raw",
+      "format": "delta",
+      "version": 0,
+      "rows": 250001,
+      "data_files": 1,
+      "data_bytes": 10818827,
+      "log_entries": 2
+    },
+    "silver_trips": {
+      "path": "/content/lakehouse/silver/trips_validated",
+      "format": "delta",
+      "version": 2,
+      "rows": 2687607,
+      "data_files": 69,
+      "data_bytes": 237039347,
+      "log_entries": 6
+    },
+    "gold_scored_trips": {
+      "path": "/content/lakehouse/gold/scored_trips",
+      "format": "delta",
+      "version": 4,
+      "rows": 501254,
+      "data_files": 5,
+      "data_bytes": 191158287,
+      "log_entries": 10
+    },
+    "gold_zone_risk": {
+      "path": "/content/lakehouse/gold/zone_risk",
+      "format": "delta",
+      "version": 3,
+      "rows": 76,
+      "data_files": 4,
+      "data_bytes": 56365,
+      "log_entries": 12
+    },
+    "gold_hourly_rates": {
+      "path": "/content/lakehouse/gold/hourly_rates",
+      "format": "delta",
+      "version": 0,
+      "rows": 24,
+      "data_files": 1,
+      "data_bytes": 2122,
+      "log_entries": 2
+    },
+    "gold_borough_rollup": {
+      "path": "/content/lakehouse/gold/borough_rollup",
+      "format": "delta",
+      "version": 0,
+      "rows": 6,
+      "data_files": 1,
+      "data_bytes": 3908,
+      "log_entries": 2
+    },
+    "gold_validation_rules": {
+      "path": "/content/lakehouse/gold/validation_rules",
+      "format": "delta",
+      "version": 0,
+      "rows": 8,
+      "data_files": 1,
+      "data_bytes": 2121,
+      "log_entries": 2
+    },
+    "gold_ratecode_summary": {
+      "path": "/content/lakehouse/gold/ratecode_summary",
+      "format": "delta",
+      "version": 0,
+      "rows": 7,
+      "data_files": 1,
+      "data_bytes": 2752,
+      "log_entries": 2
+    }
+  },
+  "serving_db": "/content/serving/fraud_serving.db",
+  "serving_tables": {
+    "anomaly_summary": 11,
+    "borough_rollup": 6,
+    "hourly_rates": 24,
+    "pipeline_runs": 3,
+    "sqlite_sequence": 2,
+    "top_anomalies": 2000,
+    "validation_rules": 8,
+    "zone_risk": 76
+  },
+  "serving_db_bytes": 528384,
+  "serving_indexes": [
+    "idx_top_anom_conf",
+    "idx_top_anom_score",
+    "idx_top_anom_types",
+    "idx_top_anom_zone",
+    "idx_zone_risk_borough",
+    "idx_zone_risk_rank",
+    "idx_zone_risk_rate"
+  ],
+  "query_latency_ms": [
+    {
+      "query": "Headline KPIs",
+      "ms": 0.704,
+      "rows": 5
+    },
+    {
+      "query": "Top 10 riskiest zones",
+      "ms": 0.189,
+      "rows": 10
+    },
+    {
+      "query": "Single zone lookup",
+      "ms": 0.857,
+      "rows": 1
+    },
+    {
+      "query": "Borough comparison",
+      "ms": 0.171,
+      "rows": 6
+    },
+    {
+      "query": "Hourly profile",
+      "ms": 0.155,
+      "rows": 24
+    },
+    {
+      "query": "Worst 20 anomalies",
+      "ms": 0.209,
+      "rows": 20
+    },
+    {
+      "query": "Type A in Manhattan",
+      "ms": 1.584,
+      "rows": 10
+    },
+    {
+      "query": "Pipeline lineage",
+      "ms": 0.103,
+      "rows": 3
+    }
+  ],
+  "capabilities_demonstrated": [
+    "ACID atomic commits via transaction log",
+    "time travel (versionAsOf / timestampAsOf)",
+    "MERGE upsert with verified idempotency",
+    "restoreToVersion",
+    "schema evolution with mergeSchema",
+    "partition pruning (measured)",
+    "OPTIMIZE compaction",
+    "Z-ORDER clustering",
+    "VACUUM retention policy (dry run)"
+  ],
+  "total_lake_bytes": 439083729
+}

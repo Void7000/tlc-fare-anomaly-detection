@@ -1,0 +1,28 @@
+# ---- credentials: never commit ----
+.env
+.env.*
+secrets/
+*.pem
+*.cert
+*.key
+*credentials*
+service-account*.json
+
+# ---- data and build artefacts ----
+lakehouse/
+serving/
+models/
+data/
+*.parquet
+*.db
+*.sqlite
+checkpoints/
+spark-warehouse/
+_delta_log/
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
